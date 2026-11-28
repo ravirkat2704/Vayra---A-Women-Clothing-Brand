@@ -1,0 +1,138 @@
+import type { Collection } from '../types';
+
+export const collectionsData: Collection[] = [
+  {
+    id: 'col-ethnic-edit',
+    name: 'The Ethnic Edit',
+    subtitle: 'Woven Heritage',
+    slug: 'the-ethnic-edit',
+    description:
+      'Pure Katan silk sarees, sunlit Chanderi Anarkalis, and sculpted zari lehengas honouring Indian textile artisans through clean contemporary proportions.',
+    editorialNote:
+      'Crafted in collaboration with small-batch weaving clusters, balancing intricate heirloom border work with featherlight modern drape.',
+    bannerImage: '/images/ethnic-saree-burgundy.jpg',
+    cardImage: '/images/ethnic-saree-burgundy.jpg',
+    productIds: ['prod-1', 'prod-2', 'prod-3', 'prod-4', 'prod-5'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Autumn / Festive 2026',
+    displayOrder: 1,
+  },
+  {
+    id: 'col-contemporary-edit',
+    name: 'The Contemporary Edit',
+    subtitle: 'Architectural Grace',
+    slug: 'the-contemporary-edit',
+    description:
+      'Razor-sharp blazers, sand-beige waistcoat co-ords, and crisp studio tailoring built for art galleries, boardrooms, and twilight dinners.',
+    editorialNote:
+      'Sharp shoulder lines softened by fluid pleated trousers and warm neutral palettes.',
+    bannerImage: '/images/western-blazer-charcoal.jpg',
+    cardImage: '/images/western-coord-sand.jpg',
+    productIds: ['prod-7', 'prod-9', 'prod-11', 'prod-15'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Atelier Core 2026',
+    displayOrder: 2,
+  },
+  {
+    id: 'col-everyday-edit',
+    name: 'The Everyday Edit',
+    subtitle: 'Sunlit Ease',
+    slug: 'the-everyday-edit',
+    description:
+      'Breathable organic cotton-linen kurta sets, relaxed wrap dresses, and effortless separates meant to live in from morning coffee to golden hour.',
+    editorialNote:
+      'Unbleached ivories, warm sand, and soft sage silhouettes engineered for tropical comfort.',
+    bannerImage: '/images/everyday-kurta-beige.jpg',
+    cardImage: '/images/everyday-kurta-beige.jpg',
+    productIds: ['prod-6', 'prod-12', 'prod-16', 'prod-17'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Resort & Daywear',
+    displayOrder: 3,
+  },
+  {
+    id: 'col-occasion-edit',
+    name: 'The Occasion Edit',
+    subtitle: 'Evening Reverie',
+    slug: 'the-occasion-edit',
+    description:
+      'Champagne shararas, dusty-rose silk lehengas, wine pleated midis, and zardozi evening potlis made for celebrations that linger past midnight.',
+    editorialNote:
+      'Luminous surface textures that catch candlelight without heavy stiffness.',
+    bannerImage: '/images/ethnic-lehenga-rose.jpg',
+    cardImage: '/images/ethnic-sharara-champagne.jpg',
+    productIds: ['prod-2', 'prod-4', 'prod-8', 'prod-14', 'prod-18'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Celebration 2026',
+    displayOrder: 4,
+  },
+  {
+    id: 'col-western-edit',
+    name: 'The Western Edit',
+    subtitle: 'Modern Silhouettes',
+    slug: 'the-western-edit',
+    description:
+      'Liquid-drape column maxi dresses, pleated wide-leg jumpsuits, tiered skirts, and tailored separates with refined editorial polish.',
+    editorialNote:
+      'Clean lines, bias-cut satin, and tactile pleats tailored for effortless movement.',
+    bannerImage: '/images/western-maxi-ivory.jpg',
+    cardImage: '/images/western-maxi-ivory.jpg',
+    productIds: ['prod-7', 'prod-8', 'prod-9', 'prod-10', 'prod-11', 'prod-12'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Global Modern',
+    displayOrder: 5,
+  },
+  {
+    id: 'col-fusion-edit',
+    name: 'The Fusion Edit',
+    subtitle: 'Borderless Craft',
+    slug: 'the-fusion-edit',
+    description:
+      'Signature VAYRA hybrids — tailored blazer-stole pairings, organza-cape co-ords, and belted pre-draped saree gowns bridging East and West.',
+    editorialNote:
+      'Designed for the woman who moves fluidly between heritage ceremonies and cosmopolitan evenings.',
+    bannerImage: '/images/fusion-cape-coord.jpg',
+    cardImage: '/images/fusion-cape-coord.jpg',
+    productIds: ['prod-13', 'prod-14', 'prod-15'],
+    active: true,
+    isFeaturedEdit: true,
+    season: 'Signature Capsule',
+    displayOrder: 6,
+  },
+  {
+    id: 'col-new-arrivals',
+    name: 'New Arrivals',
+    subtitle: 'Fresh from the Atelier',
+    slug: 'new-arrivals',
+    description:
+      'The newest seasonal releases across Indian ethnic, modern western, fusion capsules, and handcrafted accessories.',
+    editorialNote: 'Limited-batch releases updated seasonally.',
+    bannerImage: '/images/hero-campaign.jpg',
+    cardImage: '/images/western-runway-coat.jpg',
+    productIds: ['prod-1', 'prod-3', 'prod-7', 'prod-8', 'prod-10', 'prod-13', 'prod-14', 'prod-18'],
+    active: true,
+    isFeaturedEdit: false,
+    season: 'November 2026',
+    displayOrder: 7,
+  },
+  {
+    id: 'col-best-of-vayra',
+    name: 'Best of VAYRA',
+    subtitle: 'House Icons',
+    slug: 'best-of-vayra',
+    description:
+      'Curated signature silhouettes defining VAYRA’s multi-category wardrobe — from Katan sarees to architectural charcoal tailoring.',
+    editorialNote: 'Our most-requested demonstration showcase pieces.',
+    bannerImage: '/images/atelier-rack-blazers.jpg',
+    cardImage: '/images/fusion-saree-gown-rose.jpg',
+    productIds: ['prod-1', 'prod-2', 'prod-7', 'prod-9', 'prod-13', 'prod-14', 'prod-18'],
+    active: true,
+    isFeaturedEdit: false,
+    season: 'House Archive',
+    displayOrder: 8,
+  },
+];

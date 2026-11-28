@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #54202C;
+  --color-burgundy-dark: #3C151E;
+  --color-gold: #B18A55;
+  --color-gold-light: #CCA978;
+  --color-ivory: #F7F3ED;
+  --color-white: #FFFFFF;
+  --color-charcoal: #242122;
+  --color-rose: #C8A7A0;
+  --color-beige: #DCCDBB;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant SC", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F7F3ED;
+    color: #242122;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B18A55;
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-editorial-sc {
+  font-family: var(--font-display);
+}
+
+/* Hide scrollbars cleanly in horizontal carousels while keeping touch scrolling smooth */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gold ticker marquee animation */
+@keyframes vayra-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vayra-marquee {
+  display: flex;
+  width: max-content;
+  animation: vayra-marquee 34s linear infinite;
+}
+
+.animate-vayra-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-vayra-marquee {
+    animation: none;
+  }
+  .animate-vayra-train { 
+    animation: none; 
+  }
+}
+
+/* Specular Gold Foil Sweep on Luxury Cards & Primary CTAs */
+.vayra-gold-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.vayra-gold-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.vayra-gold-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Subtle Editorial Film Grain Overlay (SVG Noise) */
+.vayra-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Continuous Train Carousel for Pick Your Style */
+@keyframes vayra-train {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vayra-train {
+  display: flex;
+  width: max-content;
+  animation: vayra-train 48s linear infinite;
+  will-change: transform;
+}
+
+.vayra-train-wrapper:hover .animate-vayra-train,
+.vayra-train-wrapper:focus-within .animate-vayra-train {
+  animation-play-state: paused;
+}
