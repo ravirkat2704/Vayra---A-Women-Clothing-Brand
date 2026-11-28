@@ -31,8 +31,7 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
   const [overlaySize, setOverlaySize] = useState<StandardSize | undefined>(undefined);
   const [overlayColour, setOverlayColour] = useState<string>('');
 
-  const desktopRailRef = useRef<HTMLDivElement>(null);
-  const mobileRailRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
@@ -85,17 +84,15 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
   }, [activeFilter, products]);
 
   const updateScrollBounds = () => {
-    const el = desktopRailRef.current;
+    const el = railRef.current;
     if (!el) return;
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
 
   useEffect(() => {
-    const el = desktopRailRef.current;
-    const mEl = mobileRailRef.current;
+    const el = railRef.current;
     if (el) el.scrollTo({ left: 0, behavior: 'auto' });
-    if (mEl) mEl.scrollTo({ left: 0, behavior: 'auto' });
     const t = window.setTimeout(updateScrollBounds, 60);
     return () => window.clearTimeout(t);
   }, [activeFilter, filtered.length]);
@@ -105,15 +102,15 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
     return () => window.removeEventListener('resize', updateScrollBounds);
   }, []);
 
-  const slideRail = (dir: -1 | 1, isMobile = false) => {
-    const el = isMobile ? mobileRailRef.current : desktopRailRef.current;
+  const slideRail = (dir: -1 | 1) => {
+    const el = railRef.current;
     if (!el) return;
-    const step = Math.min(el.clientWidth * 0.75, 480);
+    const step = Math.min(el.clientWidth * 0.78, 460);
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   const onMouseDown = (e: React.MouseEvent) => {
-    const el = desktopRailRef.current;
+    const el = railRef.current;
     if (!el) return;
     setIsDragging(true);
     dragState.current = {
@@ -124,11 +121,11 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
   };
 
   const onMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || !desktopRailRef.current) return;
-    const x = e.pageX - desktopRailRef.current.offsetLeft;
+    if (!isDragging || !railRef.current) return;
+    const x = e.pageX - railRef.current.offsetLeft;
     const walk = (x - dragState.current.startX) * 1.15;
     if (Math.abs(walk) > 6) dragState.current.moved = true;
-    desktopRailRef.current.scrollLeft = dragState.current.scrollLeft - walk;
+    railRef.current.scrollLeft = dragState.current.scrollLeft - walk;
   };
 
   const endDrag = () => setIsDragging(false);
@@ -186,71 +183,50 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
           ))}
         </div>
 
-        {/* Rail Controls Bar (Desktop & Mobile) */}
+        {/* Unified Rail Controls Bar (Mobile + Desktop) */}
         <div className="mt-6 flex items-center justify-between gap-4">
           <p className="text-[11px] uppercase tracking-[0.2em] text-[#242122]/65">
             Showing <span className="font-semibold text-[#54202C]">{filtered.length}</span>{' '}
             {filtered.length === 1 ? 'Piece' : 'Pieces'} on Rail
           </p>
 
-          {/* Desktop Prev / Next */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => slideRail(-1, false)}
+              onClick={() => slideRail(-1)}
               disabled={!canScrollLeft}
               aria-label="Previous items on rail"
-              className="flex h-10 w-10 items-center justify-center border border-[#242122]/25 bg-white text-[#242122] hover:border-[#54202C] hover:text-[#54202C] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center border border-[#242122]/25 bg-white text-[#242122] hover:border-[#54202C] hover:text-[#54202C] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               type="button"
-              onClick={() => slideRail(1, false)}
+              onClick={() => slideRail(1)}
               disabled={!canScrollRight}
               aria-label="Next items on rail"
-              className="flex h-10 w-10 items-center justify-center border border-[#242122]/25 bg-white text-[#242122] hover:border-[#54202C] hover:text-[#54202C] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          {/* Mobile Prev / Next */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => slideRail(-1, true)}
-              aria-label="Previous rack piece"
-              className="flex h-9 w-9 items-center justify-center border border-[#242122]/25 bg-white text-[#242122]"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => slideRail(1, true)}
-              aria-label="Next rack piece"
-              className="flex h-9 w-9 items-center justify-center border border-[#242122]/25 bg-white text-[#242122]"
+              className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center border border-[#242122]/25 bg-white text-[#242122] hover:border-[#54202C] hover:text-[#54202C] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Desktop Interactive Clothes Rail */}
-        <div className="hidden lg:block mt-6 relative">
+        {/* Unified Brass Garment Rail + Hangers (Mobile + Tablet + Desktop) */}
+        <div className="mt-6 relative">
           {/* Brass Horizontal Rail Bar */}
-          <div className="relative h-3 bg-gradient-to-b from-[#CCA978] via-[#B18A55] to-[#836235] rounded-full shadow-md mx-4">
-            <div className="absolute -left-2 -top-1.5 h-6 w-3 rounded-sm bg-[#242122]" />
-            <div className="absolute -right-2 -top-1.5 h-6 w-3 rounded-sm bg-[#242122]" />
+          <div className="relative h-2.5 sm:h-3 bg-gradient-to-b from-[#CCA978] via-[#B18A55] to-[#836235] rounded-full shadow-md mx-2 sm:mx-4">
+            <div className="absolute -left-1.5 sm:-left-2 -top-1.5 h-5 sm:h-6 w-2.5 sm:w-3 rounded-sm bg-[#242122]" />
+            <div className="absolute -right-1.5 sm:-right-2 -top-1.5 h-5 sm:h-6 w-2.5 sm:w-3 rounded-sm bg-[#242122]" />
           </div>
 
-          {/* Side Floating Prev/Next Buttons when overflow exists */}
+          {/* Side Floating Prev/Next Arrows (Desktop) */}
           {canScrollLeft && (
             <button
               type="button"
-              onClick={() => slideRail(-1, false)}
+              onClick={() => slideRail(-1)}
               aria-label="Slide rail left"
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 border border-[#B18A55] text-[#54202C] shadow-lg hover:bg-[#54202C] hover:text-white transition-colors"
+              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-white/95 border border-[#B18A55] text-[#54202C] shadow-lg hover:bg-[#54202C] hover:text-white transition-colors"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -258,16 +234,16 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
           {canScrollRight && (
             <button
               type="button"
-              onClick={() => slideRail(1, false)}
+              onClick={() => slideRail(1)}
               aria-label="Slide rail right"
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 border border-[#B18A55] text-[#54202C] shadow-lg hover:bg-[#54202C] hover:text-white transition-colors"
+              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-white/95 border border-[#B18A55] text-[#54202C] shadow-lg hover:bg-[#54202C] hover:text-white transition-colors"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           )}
 
           <div
-            ref={desktopRailRef}
+            ref={railRef}
             onScroll={updateScrollBounds}
             onMouseDown={onMouseDown}
             onMouseMove={onMouseMove}
@@ -279,7 +255,7 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
                 dragState.current.moved = false;
               }
             }}
-            className={`flex gap-5 overflow-x-auto no-scrollbar px-6 pt-0 pb-8 snap-x ${
+            className={`flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar px-3 sm:px-6 pt-0 pb-6 sm:pb-8 snap-x snap-mandatory ${
               isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
             }`}
           >
@@ -293,7 +269,7 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
                   onMouseEnter={() => setHoveredId(product.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   onClick={() => setSelectedProduct(product)}
-                  className="group relative shrink-0 w-52 flex flex-col items-center text-left focus:outline-none snap-start"
+                  className="group relative shrink-0 w-[54vw] sm:w-48 lg:w-52 flex flex-col items-center text-left focus:outline-none snap-start"
                 >
                   {/* Hanger Hook & Neck */}
                   <div
@@ -301,7 +277,12 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
                       isHovered ? 'translate-y-1 scale-105' : ''
                     }`}
                   >
-                    <svg viewBox="0 0 120 44" className="w-28 h-11 -mt-1" fill="none" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 120 44"
+                      className="w-22 h-9 sm:w-28 sm:h-11 -mt-1"
+                      fill="none"
+                      aria-hidden="true"
+                    >
                       <path
                         d="M60 2 C64 2, 66 7, 60 11 L60 16"
                         stroke="#B18A55"
@@ -333,16 +314,16 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
                         loading="lazy"
                         className={`h-full w-full object-cover ${getImageObjectClass(imgUrl)}`}
                       />
-                      <span className="absolute top-2.5 left-2.5 bg-white/90 px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[#54202C]">
+                      <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-white/90 px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] uppercase tracking-[0.16em] text-[#54202C]">
                         {product.sku}
                       </span>
                     </div>
 
-                    <div className="p-3.5 border-t border-[#DCCDBB]/50">
+                    <div className="p-3 sm:p-3.5 border-t border-[#DCCDBB]/50">
                       <p className="text-[9px] uppercase tracking-[0.18em] text-[#B18A55]">
                         {product.productType}
                       </p>
-                      <p className="font-editorial text-base text-[#242122] truncate mt-0.5">
+                      <p className="font-editorial text-sm sm:text-base text-[#242122] truncate mt-0.5">
                         {product.name}
                       </p>
                       <div className="mt-1.5 flex items-center justify-between">
@@ -350,8 +331,8 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
                           {formatINR(product.price)}
                         </span>
                         <span
-                          className={`text-[10px] uppercase tracking-[0.14em] transition-opacity ${
-                            isHovered ? 'opacity-100 text-[#54202C]' : 'opacity-60 text-[#242122]'
+                          className={`text-[9px] sm:text-[10px] uppercase tracking-[0.14em] transition-opacity ${
+                            isHovered ? 'opacity-100 text-[#54202C]' : 'opacity-70 text-[#242122]'
                           }`}
                         >
                           Inspect →
@@ -363,44 +344,6 @@ export function CollectionRackSection({ products }: { products: Product[] }) {
               );
             })}
           </div>
-        </div>
-
-        {/* Mobile / Tablet Touch Carousel */}
-        <div
-          ref={mobileRailRef}
-          className="lg:hidden mt-6 flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-3"
-        >
-          {filtered.map((product) => {
-            const imgUrl = product.images[0]?.url;
-            return (
-              <button
-                key={product.id}
-                type="button"
-                onClick={() => setSelectedProduct(product)}
-                className="snap-start shrink-0 w-[68vw] sm:w-[44vw] bg-white border border-[#DCCDBB] text-left"
-              >
-                <div className="aspect-[3/4] overflow-hidden bg-[#F7F3ED]">
-                  <img
-                    src={imgUrl}
-                    alt={product.name}
-                    loading="lazy"
-                    className={`h-full w-full object-cover ${getImageObjectClass(imgUrl)}`}
-                  />
-                </div>
-                <div className="p-3.5">
-                  <p className="text-[9px] uppercase tracking-[0.2em] text-[#B18A55]">
-                    {product.productType}
-                  </p>
-                  <p className="font-editorial text-base text-[#242122] truncate mt-0.5">
-                    {product.name}
-                  </p>
-                  <p className="text-xs font-semibold text-[#54202C] mt-1">
-                    {formatINR(product.price)}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
         </div>
       </div>
 
